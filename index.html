@@ -43,12 +43,25 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 기존 background.png 그대로 선명하게 노출 (Safari/Chrome 호환 + GPU 블러 0%) */
+        /* 정적 배경 레이어 1회 블러 (backdrop-filter 대신 filter: blur → 최초 1회만 연산, 렉 0%) */
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: #0c0e13 url("background.png") no-repeat center center / cover;
+            background: #0c0e13;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -24px;
+            background: url("background.png") no-repeat center center / cover;
+            filter: blur(10px) brightness(0.78);
+            transform: translateZ(0);
+            z-index: -1;
+            pointer-events: none;
         }
 
         /* 상단 내비게이션 */
@@ -124,7 +137,6 @@
             align-items: center;
             justify-content: center;
             padding: 28px 16px 36px;
-            background: rgba(10, 12, 18, 0.28);
         }
 
         .card {
